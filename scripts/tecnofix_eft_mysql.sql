@@ -1,3 +1,12 @@
+-- =====================================================================
+-- Proyecto: TecnoFix - Sistema de Gestion de Ordenes de Servicio
+-- Asignatura: DSY1102 (Evaluacion Final Transversal - EFT)
+-- Integrantes: Gaspar Anavalon, Daniel Quiroz
+-- Descripcion: Script de creacion de base de datos normalizada y datos
+--              iniciales para persistencia mediante JDBC/DAO.
+-- =====================================================================
+
+
 CREATE DATABASE IF NOT EXISTS tecnofix_eft_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE tecnofix_eft_db;
 
