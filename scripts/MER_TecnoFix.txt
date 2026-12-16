@@ -1,0 +1,24 @@
+MODELO ENTIDAD-RELACIÓN (MER NORMALIZADO - 3FN) - TECNOFIX
+====================================================================
+
+Entidad 1: CLIENTE
+- rut (PK, VARCHAR(15))
+- nombre_completo (VARCHAR(100), NOT NULL)
+- telefono (VARCHAR(20), NOT NULL)
+
+Relación: CLIENTE (1) ----< (N) ORDEN_SERVICIO
+- Un cliente puede solicitar 0 o más órdenes de servicio (hasta 3 activas simultáneamente según R2).
+- Cada orden de servicio pertenece a exactamente un cliente (rut_cliente FK -> CLIENTE.rut).
+
+Entidad 2: ORDEN_SERVICIO
+- id_orden (PK, VARCHAR(20), formato OS-AAAAMMDD-NNNN)
+- fecha_solicitud (DATE, NOT NULL)
+- rut_cliente (FK -> CLIENTE.rut, NOT NULL)
+- tipo_mantenimiento (VARCHAR(20), NOT NULL: 'CONSOLA' | 'COMPUTADOR')
+- marca_consola (VARCHAR(30), nullable)
+- anios_lanzamiento (INT, nullable, 0..40)
+- cambio_software (BOOLEAN/TINYINT(1), nullable)
+- marca_procesador (VARCHAR(20), nullable: 'AMD' | 'Intel')
+- tipo_computador (VARCHAR(20), nullable: 'Portátil' | 'Escritorio')
+- precio_final (DECIMAL(10,2), NOT NULL)
+- estado (VARCHAR(30), NOT NULL: 'Registrada' -> 'En diagnóstico' -> 'En reparación' -> 'Finalizada' -> 'Entregada')

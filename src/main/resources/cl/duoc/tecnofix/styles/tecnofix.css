@@ -1,0 +1,113 @@
+.root-pane {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f1f5f9;
+}
+
+.header-bar {
+    -fx-background-color: #0f172a;
+    -fx-padding: 14 18 14 18;
+}
+
+.titulo-app {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.indicador-texto {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.badge-info {
+    -fx-text-fill: #38bdf8;
+    -fx-font-weight: bold;
+}
+
+.badge-success {
+    -fx-text-fill: #4ade80;
+    -fx-font-weight: bold;
+}
+
+.formulario-pane {
+    -fx-background-color: #f8fafc;
+}
+
+.subtitulo-form {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.seccion-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.tarjeta-consola {
+    -fx-background-color: #e0f2fe;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+}
+
+.tarjeta-pc {
+    -fx-background-color: #dcfce7;
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+}
+
+.precio-destacado {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0284c7;
+}
+
+.btn-primario {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-secundario {
+    -fx-background-color: #475569;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.btn-exito {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-peligro {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* Estilos visuales por estado en la tabla */
+.fila-registrada {
+    -fx-background-color: #e0f2fe;
+}
+
+.fila-diagnostico {
+    -fx-background-color: #fef9c3;
+}
+
+.fila-reparacion {
+    -fx-background-color: #ffedd5;
+}
+
+.fila-finalizada {
+    -fx-background-color: #dcfce7;
+}
+
+.fila-entregada {
+    -fx-background-color: #e2e8f0;
+    -fx-opacity: 0.85;
+}

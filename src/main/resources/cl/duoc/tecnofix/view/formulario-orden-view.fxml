@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tecnofix.controller.FormularioOrdenController"
+      spacing="10" styleClass="formulario-pane">
+    <padding>
+        <Insets top="16" right="18" bottom="16" left="18"/>
+    </padding>
+
+    <Label text="Orden de Servicio" styleClass="subtitulo-form"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="ID Orden:" prefWidth="110"/>
+        <TextField fx:id="txtIdOrden" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Fecha solicitud:" prefWidth="110"/>
+        <DatePicker fx:id="dpFechaSolicitud" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <Separator/>
+    <Label text="Datos del Cliente" styleClass="seccion-label"/>
+
+    <TextField fx:id="txtRut" promptText="RUT cliente (ej: 18.456.789-K)"/>
+    <TextField fx:id="txtNombreCliente" promptText="Nombre completo"/>
+    <TextField fx:id="txtTelefono" promptText="Teléfono de contacto"/>
+
+    <Separator/>
+    <Label text="Tipo de Mantenimiento" styleClass="seccion-label"/>
+    <ComboBox fx:id="cmbTipoMantenimiento" maxWidth="Infinity"/>
+
+    <VBox fx:id="paneConsola" spacing="8" styleClass="tarjeta-consola">
+        <Label text="Datos de Consola" styleClass="seccion-label"/>
+        <Label text="Marca:"/>
+        <ComboBox fx:id="cmbMarcaConsola" maxWidth="Infinity"/>
+        <Label text="Años desde el lanzamiento (0 a 40):"/>
+        <Spinner fx:id="spnAniosConsola" maxWidth="Infinity"/>
+        <CheckBox fx:id="chkCambioSoftware" text="Cambio de software (+25%)"/>
+    </VBox>
+
+    <VBox fx:id="paneComputador" spacing="8" styleClass="tarjeta-pc">
+        <Label text="Datos de Computador" styleClass="seccion-label"/>
+        <Label text="Marca del procesador:"/>
+        <ComboBox fx:id="cmbProcesador" maxWidth="Infinity"/>
+        <Label text="Tipo de computador:"/>
+        <ComboBox fx:id="cmbTipoComputador" maxWidth="Infinity"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Valor calculado:"/>
+        <Label fx:id="lblPrecioCalculado" text="\$0" styleClass="precio-destacado"/>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secundario"/>
+        <Button text="Guardar" onAction="#onGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>

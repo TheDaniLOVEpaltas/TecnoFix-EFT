@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.tecnofix.controller.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox styleClass="header-bar" spacing="8">
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="TecnoFix — Gestión de Mantenimientos Técnicos" styleClass="titulo-app"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCapacidadConsolas" text="Consolas activas: 0 / 20" styleClass="badge-info"/>
+                <Label fx:id="lblCapacidadComputadores" text="Computadores activos: 0 / 20" styleClass="badge-success"/>
+            </HBox>
+            <HBox spacing="24" alignment="CENTER_LEFT">
+                <Label fx:id="lblTotalOrdenes" text="Órdenes registradas: 0" styleClass="indicador-texto"/>
+                <Label fx:id="lblSumaValores" text="Total acumulado: \$0" styleClass="indicador-texto"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="16"/>
+            </padding>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Buscar (ID / Cliente / RUT):"/>
+                <TextField fx:id="txtBuscar" promptText="Escriba para filtrar en tiempo real..." prefWidth="280"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="160"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Orden" onAction="#onNuevaOrden" styleClass="btn-primario"/>
+            </HBox>
+
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="Identificador" prefWidth="150"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="115"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+                    <TableColumn fx:id="colDetalle" text="Especificaciones" prefWidth="240"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="135"/>
+                    <TableColumn fx:id="colValor" text="Valor Calculado" prefWidth="130"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Editar Seleccionada" onAction="#onEditarOrden" styleClass="btn-secundario"/>
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-exito"/>
+                <Button text="Eliminar" onAction="#onEliminarOrden" styleClass="btn-peligro"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
